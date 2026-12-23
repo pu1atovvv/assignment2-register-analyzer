@@ -238,7 +238,6 @@ after NOT:  ZF=0 CF=0 SF=0 OF=0
 ![Program output, last part](docs/screenshots/16_program_output_end.png)
 
 ## G. Reflection
+Registers are very small, fast memory inside the CPU. AL is a part of RAX. If you change AL, the last 8 bits of RAX change too. To read an array element, we add the start address and index * size. We multiply by 8 because one 64-bit element is 8 bytes.
 
-The register experiments show that AL, AX and EAX are parts of RAX, and that the size of a write matters: 8-bit and 16-bit writes keep the rest of the register, but a 32-bit write clears the upper half. Addressing modes give several ways to reach the same data. A label is enough for one variable, while a base and a scaled index are better for arrays, because only the index has to change.
-
-Flags are important because conditional jumps use them to make decisions, and the same result can be correct for unsigned numbers and wrong for signed ones. Bitwise operations are used in practice for masks, permissions, device registers and network addresses. Two places in this program need care: loading AL after RAX changes the value already in RAX, and the flags must be checked before another arithmetic or logical instruction replaces them.
+Flags show the last result (zero, negative, carry) and help the CPU make decisions in if and loops. Bitwise operations work with single bits. For example, XOR RAX, RAX sets RAX to 0. Memory addresses and how AL, AX, EAX, and RAX fit together were the hardest for me.
