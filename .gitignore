@@ -1,0 +1,8 @@
+*.o
+*.obj
+*.exe
+*.lst
+*.map
+Thumbs.db
+desktop.ini
+.vscode/
